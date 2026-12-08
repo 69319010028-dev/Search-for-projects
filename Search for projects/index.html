@@ -946,6 +946,198 @@
       font-weight: 700;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
     }
+
+    /* Desktop Top Navigation (hidden on mobile) */
+    .top-nav {
+      display: none;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 99px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .top-nav-btn {
+      border: none;
+      background: transparent;
+      color: rgba(224, 231, 255, 0.8);
+      padding: 7px 16px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+    }
+
+    .top-nav-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .top-nav-btn.active {
+      background: #fff;
+      color: var(--ink);
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(2, 6, 23, 0.2);
+    }
+
+    .map-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .map-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .map-sidebar .target-banner {
+      margin-bottom: 0;
+    }
+
+    .map-layout .floorplan-card {
+      margin-bottom: 0;
+    }
+
+    /* Tablet & Desktop Responsive */
+    @media (min-width: 768px) {
+      body {
+        background:
+          radial-gradient(ellipse 70% 50% at 15% 0%, rgba(99, 102, 241, 0.09), transparent 60%),
+          radial-gradient(ellipse 60% 50% at 90% 100%, rgba(16, 185, 129, 0.07), transparent 55%),
+          #e8edf5;
+        padding: 24px;
+      }
+
+      .app-shell {
+        max-width: 1140px;
+        min-height: calc(100vh - 48px);
+        border-radius: 28px;
+        box-shadow: 0 24px 60px -16px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.06);
+      }
+
+      .hero {
+        padding: 28px 34px 26px;
+        border-radius: 28px 28px 24px 24px;
+      }
+
+      .hero-top {
+        align-items: center;
+      }
+
+      .hero-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .top-nav {
+        display: inline-flex;
+      }
+
+      .hero-bottom-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 14px;
+      }
+
+      .hero p {
+        margin-top: 0;
+        font-size: 13.5px;
+      }
+
+      .search-wrap {
+        margin-top: 0;
+        flex: 1;
+        max-width: 440px;
+      }
+
+      .main {
+        padding: 26px 34px 40px;
+      }
+
+      .stats-strip {
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .stat-box {
+        padding: 13px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+      }
+
+      .stat-box .s-num {
+        font-size: 16px;
+        margin-top: 0;
+      }
+
+      .card-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .empty-state {
+        grid-column: 1 / -1;
+      }
+
+      .bottom-nav-wrap {
+        display: none;
+      }
+
+      .modal-backdrop {
+        align-items: center;
+        padding: 24px;
+      }
+
+      .modal-sheet {
+        max-width: 520px;
+        border-radius: 26px;
+        padding: 24px 26px 26px;
+        box-shadow: 0 28px 70px -12px rgba(2, 6, 23, 0.4);
+      }
+
+      .sheet-handle {
+        display: none;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .card-list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .map-layout {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 20px;
+        align-items: start;
+      }
+
+      .map-sidebar {
+        position: sticky;
+        top: 24px;
+      }
+
+      .booth-cell {
+        padding: 13px 4px;
+        font-size: 12.5px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -964,24 +1156,42 @@
               <h1>BoothFinder</h1>
             </div>
           </div>
-          <span class="hero-pill">
-            <span class="live-dot"></span>
-            20 บูท • 4 โซน
-          </span>
+          <div class="hero-right">
+            <nav class="top-nav" aria-label="สลับมุมมอง">
+              <button class="top-nav-btn active" id="topTabSearch" onclick="switchTab('search')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                ค้นหาสิ่งประดิษฐ์
+              </button>
+              <button class="top-nav-btn" id="topTabMap" onclick="switchTab('map')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/>
+                </svg>
+                แผนผังงาน (20 บูท)
+              </button>
+            </nav>
+            <span class="hero-pill">
+              <span class="live-dot"></span>
+              20 บูท • 4 โซน
+            </span>
+          </div>
         </div>
-        <p>ค้นหาสิ่งประดิษฐ์และนำทางไปยังตำแหน่งบูทภายในงานได้ทันที</p>
-        <div class="search-wrap">
-          <span class="search-icon" aria-hidden="true">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-            </svg>
-          </span>
-          <input id="searchInput" class="search-input" type="text" placeholder="ค้นหาชื่อสิ่งประดิษฐ์, ทีม, หรือเลขบูท (เช่น A-04)..." />
-          <button id="clearBtn" class="clear-btn" aria-label="ล้างคำค้นหา">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-              <path d="M18 6 6 18M6 6l12 12"/>
-            </svg>
-          </button>
+        <div class="hero-bottom-row">
+          <p>ค้นหาสิ่งประดิษฐ์และนำทางไปยังตำแหน่งบูทภายในงานได้ทันที</p>
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+            </span>
+            <input id="searchInput" class="search-input" type="text" placeholder="ค้นหาชื่อสิ่งประดิษฐ์, ทีม, หรือเลขบูท (เช่น A-04)..." />
+            <button id="clearBtn" class="clear-btn" aria-label="ล้างคำค้นหา">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <path d="M18 6 6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </header>
@@ -1022,61 +1232,65 @@
 
       <!-- MAP VIEW -->
       <section id="mapView" class="view">
-        <div class="target-banner" id="targetBanner">
-          <div style="min-width:0;">
-            <div class="b-kicker">กำลังนำทางไปยังบูท</div>
-            <div class="b-title" id="mapTargetTitle">บูท A-04 (โซน A)</div>
-            <div class="b-sub" id="mapTargetSub">แตะที่หมายเลขบูทด้านล่างเพื่อดูข้อมูลและเส้นทาง</div>
+        <div class="map-layout">
+          <div class="floorplan-card">
+            <div class="zone-block">
+              <div class="zone-label">
+                <span style="display:inline-flex;align-items:center;gap:6px;"><span class="zone-dot dot-A"></span>โซน A: เกษตรอัจฉริยะ</span>
+                <span class="z-range">A-01 – A-05</span>
+              </div>
+              <div class="booth-grid" id="gridA"></div>
+            </div>
+            <div class="zone-block">
+              <div class="zone-label">
+                <span style="display:inline-flex;align-items:center;gap:6px;"><span class="zone-dot dot-B"></span>โซน B: พลังงาน & สิ่งแวดล้อม</span>
+                <span class="z-range">B-01 – B-05</span>
+              </div>
+              <div class="booth-grid" id="gridB"></div>
+            </div>
+            <div class="walkway">ทางเดินกลาง • Central Walkway</div>
+            <div class="zone-block">
+              <div class="zone-label">
+                <span style="display:inline-flex;align-items:center;gap:6px;"><span class="zone-dot dot-C"></span>โซน C: สุขภาพ & การแพทย์</span>
+                <span class="z-range">C-01 – C-05</span>
+              </div>
+              <div class="booth-grid" id="gridC"></div>
+            </div>
+            <div class="zone-block">
+              <div class="zone-label">
+                <span style="display:inline-flex;align-items:center;gap:6px;"><span class="zone-dot dot-D"></span>โซน D: AI, หุ่นยนต์ & การศึกษา</span>
+                <span class="z-range">D-01 – D-05</span>
+              </div>
+              <div class="booth-grid" id="gridD"></div>
+            </div>
+            <div class="entrance-bar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>
+              </svg>
+              ทางเข้าหลัก • คุณอยู่ที่นี่
+            </div>
           </div>
-          <button class="banner-detail-btn" onclick="openModal(selectedBoothId)">รายละเอียด</button>
-        </div>
 
-        <div class="floorplan-card">
-          <div class="zone-block">
-            <div class="zone-label">
-              <span style="display:inline-flex;align-items:center;gap:6px;"><span class="zone-dot dot-A"></span>โซน A: เกษตรอัจฉริยะ</span>
-              <span class="z-range">A-01 – A-05</span>
+          <div class="map-sidebar">
+            <div class="target-banner" id="targetBanner">
+              <div style="min-width:0;">
+                <div class="b-kicker">กำลังนำทางไปยังบูท</div>
+                <div class="b-title" id="mapTargetTitle">บูท A-04 (โซน A)</div>
+                <div class="b-sub" id="mapTargetSub">แตะที่หมายเลขบูทด้านล่างเพื่อดูข้อมูลและเส้นทาง</div>
+              </div>
+              <button class="banner-detail-btn" onclick="openModal(selectedBoothId)">รายละเอียด</button>
             </div>
-            <div class="booth-grid" id="gridA"></div>
-          </div>
-          <div class="zone-block">
-            <div class="zone-label">
-              <span style="display:inline-flex;align-items:center;gap:6px;"><span class="zone-dot dot-B"></span>โซน B: พลังงาน & สิ่งแวดล้อม</span>
-              <span class="z-range">B-01 – B-05</span>
-            </div>
-            <div class="booth-grid" id="gridB"></div>
-          </div>
-          <div class="walkway">ทางเดินกลาง • Central Walkway</div>
-          <div class="zone-block">
-            <div class="zone-label">
-              <span style="display:inline-flex;align-items:center;gap:6px;"><span class="zone-dot dot-C"></span>โซน C: สุขภาพ & การแพทย์</span>
-              <span class="z-range">C-01 – C-05</span>
-            </div>
-            <div class="booth-grid" id="gridC"></div>
-          </div>
-          <div class="zone-block">
-            <div class="zone-label">
-              <span style="display:inline-flex;align-items:center;gap:6px;"><span class="zone-dot dot-D"></span>โซน D: AI, หุ่นยนต์ & การศึกษา</span>
-              <span class="z-range">D-01 – D-05</span>
-            </div>
-            <div class="booth-grid" id="gridD"></div>
-          </div>
-          <div class="entrance-bar">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>
-            </svg>
-            ทางเข้าหลัก • คุณอยู่ที่นี่
-          </div>
-        </div>
 
-        <div class="directions-card">
-          <h4>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--indigo)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="3 11 22 2 13 21 11 13 3 11"/>
-            </svg>
-            เส้นทางเดินไปยัง <span id="dirBoothLabel" style="color:var(--indigo)">บูท A-04</span>
-          </h4>
-          <ol class="step-timeline" id="dirSteps"></ol>
+            <div class="directions-card">
+              <h4>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--indigo)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                </svg>
+                เส้นทางเดินไปยัง <span id="dirBoothLabel" style="color:var(--indigo)">บูท A-04</span>
+              </h4>
+              <ol class="step-timeline" id="dirSteps"></ol>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -1408,6 +1622,8 @@
       document.getElementById("mapView").classList.toggle("active", !isSearch);
       document.getElementById("tabSearch").classList.toggle("active", isSearch);
       document.getElementById("tabMap").classList.toggle("active", !isSearch);
+      document.getElementById("topTabSearch").classList.toggle("active", isSearch);
+      document.getElementById("topTabMap").classList.toggle("active", !isSearch);
       if (!isSearch) renderMap();
     }
 
