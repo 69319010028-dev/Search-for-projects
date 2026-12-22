@@ -76,16 +76,26 @@
         #0b1120;
       color: var(--ink);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       justify-content: center;
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    button,
+    .card,
+    .stat-box,
+    .booth-cell {
+      touch-action: manipulation;
     }
 
     .app-shell {
       width: 100%;
       max-width: 480px;
       min-height: 100vh;
+      min-height: 100dvh;
       background: var(--bg);
       display: flex;
       flex-direction: column;
@@ -101,7 +111,7 @@
         radial-gradient(circle at 10% 110%, rgba(16, 185, 129, 0.22), transparent 45%),
         linear-gradient(155deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%);
       color: #fff;
-      padding: 24px 20px 22px;
+      padding: calc(22px + env(safe-area-inset-top, 0px)) 20px 22px;
       border-bottom-left-radius: 28px;
       border-bottom-right-radius: 28px;
       position: relative;
@@ -219,7 +229,7 @@
       border-radius: 15px;
       border: 1px solid rgba(255, 255, 255, 0.25);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 16px;
       font-weight: 500;
       background: rgba(255, 255, 255, 0.96);
       color: var(--ink);
@@ -868,9 +878,12 @@
       background: var(--surface);
       border-top-left-radius: 28px;
       border-top-right-radius: 28px;
-      padding: 12px 22px 26px;
+      padding: 12px 22px calc(24px + env(safe-area-inset-bottom, 0px));
       max-height: 88vh;
+      max-height: 88dvh;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       box-shadow: 0 -18px 50px rgba(2, 6, 23, 0.3);
       animation: slideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -1014,16 +1027,16 @@
     /* Bottom Navigation */
     .bottom-nav-wrap {
       position: fixed;
-      bottom: 14px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 32px);
+      width: calc(100% - 28px);
       max-width: 448px;
       z-index: 20;
     }
 
     .bottom-nav {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.7);
@@ -1033,6 +1046,55 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
+    }
+
+    /* Ultra-narrow phones (320px - 380px) */
+    @media (max-width: 380px) {
+      .hero {
+        padding: calc(18px + env(safe-area-inset-top, 0px)) 14px 18px;
+      }
+
+      .hero h1 {
+        font-size: 19px;
+      }
+
+      .brand-mark {
+        width: 40px;
+        height: 40px;
+      }
+
+      .hero-pill {
+        font-size: 10px;
+        padding: 5px 8px;
+      }
+
+      .main {
+        padding: 14px 14px calc(96px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .stats-strip {
+        gap: 6px;
+      }
+
+      .stat-box {
+        padding: 8px 4px;
+      }
+
+      .stat-box .s-num {
+        font-size: 13px;
+      }
+
+      .booth-cell {
+        font-size: 10.5px;
+        padding: 9px 1px;
+        white-space: nowrap;
+      }
+
+      .nav-btn {
+        font-size: 12px;
+        padding: 9px 8px;
+        gap: 5px;
+      }
     }
 
     .nav-btn {
@@ -2144,10 +2206,12 @@
         </button>
       `;
       document.getElementById("detailModal").classList.add("open");
+      document.body.style.overflow = "hidden";
     }
 
     function closeModal() {
       document.getElementById("detailModal").classList.remove("open");
+      document.body.style.overflow = "";
     }
 
     function closeModalOnBackdrop(e) {
@@ -2218,7 +2282,7 @@
       clearTimeout(pageLoaderTimer);
       pageLoaderTimer = setTimeout(() => {
         applyTab();
-        window.scrollTo({ top: 0, behavior: "instant" });
+        window.scrollTo(0, 0);
         setTimeout(() => {
           loader.classList.remove("active");
           loader.setAttribute("aria-hidden", "true");
