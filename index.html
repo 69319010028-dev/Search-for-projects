@@ -1250,6 +1250,90 @@
         font-size: 12.5px;
       }
     }
+
+    /* Trust / Feature Strip (Clean 4-Column Editorial Section) */
+    .trust-section {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .trust-heading {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .trust-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .trust-item h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .trust-item p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    @media (min-width: 600px) {
+      .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px 24px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .trust-section {
+        padding: 32px 32px 30px;
+        margin-top: 32px;
+      }
+
+      .trust-heading {
+        font-size: 22px;
+        margin-bottom: 26px;
+      }
+
+      .trust-item {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .trust-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+    }
   </style>
 </head>
 
@@ -1348,6 +1432,69 @@
           <span class="count" id="resultCount"></span>
         </div>
         <div class="card-list" id="cardList"></div>
+
+        <!-- FEATURE / TRUST STRIP -->
+        <section class="trust-section" aria-label="จุดเด่นของ BoothFinder">
+          <h2 class="trust-heading">วางใจให้เราพาคุณเดินชมทุกบูทอย่างมั่นใจ</h2>
+          <div class="trust-grid">
+            <div class="trust-item">
+              <div class="trust-icon" aria-hidden="true">
+                <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                  <path d="M12 16c-3 5-3 12 2 17M36 16c3 5 3 12-2 17" stroke="#0d9488" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M15 21c-1.5 3.5-1 8 2 11.5M33 21c1.5 3.5 1 8-2 11.5" stroke="#14b8a6" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M24 11l3.4 6.9 7.6 1.1-5.5 5.4 1.3 7.6L24 28.4 17.2 32l1.3-7.6L13 19l7.6-1.1L24 11z" fill="#f59e0b"/>
+                </svg>
+              </div>
+              <div>
+                <h3>รวบรวม 20 สิ่งประดิษฐ์</h3>
+                <p>คัดสรรผลงานนวัตกรรมนักศึกษา ครบทั้ง 4 โซนหลักในงานเดียว</p>
+              </div>
+            </div>
+
+            <div class="trust-item">
+              <div class="trust-icon" aria-hidden="true">
+                <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                  <path d="M11 26v-3a13 13 0 0 1 26 0v3" stroke="#0d9488" stroke-width="3.2" stroke-linecap="round"/>
+                  <rect x="8" y="24" width="6" height="10" rx="3" fill="#14b8a6"/>
+                  <rect x="34" y="24" width="6" height="10" rx="3" fill="#14b8a6"/>
+                  <text x="24" y="34" text-anchor="middle" fill="#f59e0b" font-family="Outfit, sans-serif" font-size="12" font-weight="800">20</text>
+                </svg>
+              </div>
+              <div>
+                <h3>นำทางถึงบูททันที</h3>
+                <p>ดูแผนผังงานแบบอินเทอร์แอคทีฟ พร้อมบอกเส้นทางเดินทีละขั้นตอน</p>
+              </div>
+            </div>
+
+            <div class="trust-item">
+              <div class="trust-icon" aria-hidden="true">
+                <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                  <path d="M23 11H14a3 3 0 0 0-3 3v9l12.5 12.5a3 3 0 0 0 4.2 0l7.8-7.8a3 3 0 0 0 0-4.2L23 11z" fill="#f59e0b"/>
+                  <circle cx="17.5" cy="17.5" r="2.2" fill="#ffffff"/>
+                  <path d="M36 17v11a4 4 0 0 1-4 4H21" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3>ค้นหาไวทุกอุปกรณ์</h3>
+                <p>พิมพ์ชื่อผลงาน ทีมผู้พัฒนา หรือเลขบูท ใช้งานลื่นทั้งมือถือและคอม</p>
+              </div>
+            </div>
+
+            <div class="trust-item">
+              <div class="trust-icon" aria-hidden="true">
+                <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                  <circle cx="22" cy="23" r="12" fill="#f59e0b"/>
+                  <path d="M22 17v12M17 17h10" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M31 12a15 15 0 0 1 5 21.5" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3>ข้อมูลครบถ้วนชัดเจน</h3>
+                <p>แสดงรายละเอียดสิ่งประดิษฐ์ ทีมผู้พัฒนา และตำแหน่งโซนอย่างถูกต้อง</p>
+              </div>
+            </div>
+          </div>
+        </section>
       </section>
 
       <!-- MAP VIEW -->
